@@ -1,0 +1,28 @@
+# Blueprint para Render (plan free del Web Service).
+# La base va en Neon. Las imágenes van en Cloudinary: en Render free el disco se pierde.
+# https://render.com/docs/blueprint-spec
+
+services:
+  - type: web
+    name: lema-sport
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: npm run render:build
+    startCommand: npm run start --prefix server
+    healthCheckPath: /api/public/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: CLOUDINARY_FOLDER
+        value: lemasport

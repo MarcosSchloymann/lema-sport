@@ -1,0 +1,83 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           Int    @id @default(autoincrement())
+  email        String @unique
+  name         String
+  passwordHash String
+  role         String @default("staff")
+}
+
+model Product {
+  id          Int     @id @default(autoincrement())
+  name        String
+  description String  @default("")
+  price       Float   @default(0)
+  category    String  @default("disenos")
+  imageHint   String  @default("")
+  imageUrl    String  @default("")
+  stock       Int     @default(0)
+  sortOrder   Int     @default(0)
+  active      Int     @default(1)
+
+  @@index([category, sortOrder])
+}
+
+model Supply {
+  id       Int    @id @default(autoincrement())
+  name     String
+  unit     String
+  stockQty Float  @default(0)
+  usedQty  Float  @default(0)
+}
+
+model Sale {
+  id         Int    @id @default(autoincrement())
+  clientName String
+  saleDate   String
+  total      Float  @default(0)
+  adelantado Float  @default(0)
+  cancelado  Float  @default(0)
+  notes      String @default("")
+  itemsJson  String @default("[]")
+}
+
+model Order {
+  id         Int    @id @default(autoincrement())
+  clientName String
+  orderDate  String
+  status     String @default("abierto")
+  total      Float  @default(0)
+  notes      String @default("")
+  itemsJson  String @default("[]")
+}
+
+model Quote {
+  id              Int     @id @default(autoincrement())
+  clientName      String
+  clientEmail     String  @default("")
+  clientPhone     String  @default("")
+  quoteDate       String
+  total           Float   @default(0)
+  notes           String  @default("")
+  itemsJson       String  @default("[]")
+  orderId         Int?
+  publicToken     String? @unique
+  source          String  @default("panel")
+  paymentStatus   String  @default("unpaid")
+  mpPreferenceId  String  @default("")
+  mpPaymentId     String  @default("")
+  mpInitPoint     String  @default("")
+}
+
+model Setting {
+  k String @id
+  v String
+}

@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    ports:
+      - "5434:5432"
+    environment:
+      POSTGRES_USER: lemasport
+      POSTGRES_PASSWORD: lemasport
+      POSTGRES_DB: lemasport
+    volumes:
+      - lema_pgdata:/var/lib/postgresql/data
+
+volumes:
+  lema_pgdata:
