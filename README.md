@@ -38,7 +38,7 @@ Panel: http://localhost:3000/login — `admin@lemasport.com` / `admin123`
 
 Igual que Mi Dulce Cata: Render free, base en Neon e imágenes en Cloudinary. El disco de Render free se pierde al reiniciar.
 
-1. Creá un proyecto en [Neon](https://neon.tech) y copiá la connection string.
+1. En el proyecto Neon de Mi Dulce Cata, las tablas nuevas van al esquema `lemasport`. El esquema `public` queda para Mi Dulce Cata. La connection string tiene que incluir `schema=lemasport`.
 2. En Cloudinary copiá cloud name, API key y API secret.
 3. Subí este repo a GitHub.
 4. En Render: **New → Blueprint** y elegí el repo (`render.yaml`). Plan Free.

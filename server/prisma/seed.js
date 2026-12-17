@@ -1,6 +1,9 @@
 const { PrismaClient } = require("@prisma/client");
 const bcrypt = require("bcryptjs");
+const { applyLemaSchema } = require("../src/neon-schema");
 const { DEFAULT_CATEGORIES, serializeCategories } = require("../src/categories");
+
+applyLemaSchema();
 
 const prisma = new PrismaClient();
 

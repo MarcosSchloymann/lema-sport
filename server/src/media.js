@@ -39,11 +39,13 @@ function mediaBaseUrl() {
 function storedFilename(value) {
   const raw = String(value || "").trim();
   if (!raw) return "";
+  let name = raw.replace(/^\/uploads\//, "");
   if (/^https?:\/\//i.test(raw)) {
     const last = raw.split("/").pop() || "";
-    return last.split("?")[0];
+    name = last.split("?")[0];
   }
-  return raw.replace(/^\/uploads\//, "");
+  if (/^img_[a-f0-9]{32}$/i.test(name)) return `${name}.webp`;
+  return name;
 }
 
 function absoluteMediaUrl(filename, origin = "") {

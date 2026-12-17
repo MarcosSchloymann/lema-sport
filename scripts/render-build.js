@@ -1,5 +1,6 @@
 const { execSync } = require("child_process");
 const path = require("path");
+const { applyLemaSchema, LEMA_SCHEMA, schemaName } = require("../server/src/neon-schema");
 
 const root = path.resolve(__dirname, "..");
 const serverDir = path.join(root, "server");
@@ -23,7 +24,7 @@ function withConnectTimeout(url) {
 
 /** Neon pooler no soporta bien pg_advisory_lock; migrate necesita el host directo. */
 function migrateEnv() {
-  const env = { ...process.env };
+  const env = applyLemaSchema({ ...process.env });
   env.PRISMA_SCHEMA_DISABLE_ADVISORY_LOCK = "1";
 
   let url = env.DIRECT_URL || env.DATABASE_URL || "";
@@ -34,6 +35,9 @@ function migrateEnv() {
     console.log("Neon pooler detectado: migrate usa el endpoint directo.");
   }
   env.DATABASE_URL = withConnectTimeout(url);
+  if (schemaName(env.DATABASE_URL) === LEMA_SCHEMA) {
+    console.log(`Las tablas de Lema Sport van al esquema ${LEMA_SCHEMA}, separado de public.`);
+  }
   return env;
 }
 
@@ -52,9 +56,22 @@ function wakeDatabase(env) {
   }
 }
 
+function ensureLemaSchema(env) {
+  if (schemaName(env.DATABASE_URL) !== LEMA_SCHEMA) return;
+  console.log(`\n> Creando el esquema ${LEMA_SCHEMA} si todavía no existe...`);
+  execSync("npx prisma db execute --stdin", {
+    cwd: serverDir,
+    stdio: ["pipe", "inherit", "inherit"],
+    shell: true,
+    env,
+    input: `CREATE SCHEMA IF NOT EXISTS ${LEMA_SCHEMA};\n`,
+  });
+}
+
 function migrateDeploy() {
   const env = migrateEnv();
   wakeDatabase(env);
+  ensureLemaSchema(env);
   let lastError;
   for (let attempt = 1; attempt <= 3; attempt += 1) {
     try {

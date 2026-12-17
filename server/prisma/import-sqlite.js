@@ -4,6 +4,10 @@ const { DatabaseSync } = require("node:sqlite");
 const { PrismaClient } = require("@prisma/client");
 
 const sqlitePath = path.join(__dirname, "dev.db");
+const { applyLemaSchema } = require("../src/neon-schema");
+
+applyLemaSchema();
+
 const prisma = new PrismaClient();
 
 function rows(db, sql) {

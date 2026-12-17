@@ -460,9 +460,10 @@ class PrismaStore {
       image_url: publicFileUrl(logo.image_url),
     }));
     out.logo_url = publicFileUrl(out.logo_url);
-    out.hero_slides = publicHeroSlides(parseHeroSlides(out.hero_slides, out.hero_url));
+    const heroSlides = parseHeroSlides(out.hero_slides, out.hero_url);
+    out.hero_slides = publicHeroSlides(heroSlides);
     out.hero_interval_seconds = clampHeroInterval(out.hero_interval_seconds);
-    out.hero_url = publicFileUrl(firstHeroUrl(out.hero_slides) || out.hero_url);
+    out.hero_url = publicFileUrl(firstHeroUrl(heroSlides) || out.hero_url);
     out.fabric_url = publicFileUrl(out.fabric_url);
     out.planilla_url = publicFileUrl(out.planilla_url);
     out.talles_url = publicFileUrl(out.talles_url);
