@@ -337,7 +337,7 @@ export default function Tienda({ onSaved }) {
       <div className="form-card">
         <h2>Logo del navbar</h2>
         <p style={{ color: "var(--muted)", marginTop: 0 }}>
-          Imagen del botón principal (LEMA SPORTS). PNG o WebP con fondo transparente queda mejor. Recomendado ~320×120 px.
+          Imagen del botón principal (LEMA SPORTS). PNG o WebP con fondo transparente queda mejor. Tamaño recomendado: 440×116 px (máx. 5 MB).
         </p>
         <div className="row" style={{ alignItems: "center" }}>
           <div>
@@ -421,7 +421,7 @@ export default function Tienda({ onSaved }) {
                 {slide.desktop ? (
                   <img className="thumb" src={slide.desktop} alt={`Banner ${index + 1} PC`} />
                 ) : (
-                  <p className="muted">Sin imagen de PC. Recomendado 1920×800.</p>
+                  <p className="muted">Sin imagen de PC. Tamaño recomendado: 1920×800 px (JPG o WebP, máx. 5 MB).</p>
                 )}
                 {slide.desktop && (
                   <button className="btn danger" type="button" disabled={busy} onClick={() => clearHeroSlide(index, "desktop")}>
@@ -443,7 +443,7 @@ export default function Tienda({ onSaved }) {
                 {slide.mobile ? (
                   <img className="thumb" src={slide.mobile} alt={`Banner ${index + 1} celular`} />
                 ) : (
-                  <p className="muted">Sin imagen de celular: se usa la de PC. Recomendado 1080×1188.</p>
+                  <p className="muted">Sin imagen de celular: se usa la de PC. Tamaño recomendado: 1080×1188 px (JPG o WebP, máx. 5 MB).</p>
                 )}
                 {slide.mobile && (
                   <button className="btn danger" type="button" disabled={busy} onClick={() => clearHeroSlide(index, "mobile")}>
@@ -472,7 +472,8 @@ export default function Tienda({ onSaved }) {
       <div className="form-card">
         <h2>Sección telas</h2>
         <p style={{ color: "var(--muted)", marginTop: 0 }}>
-          Banner completo de la sección telas. Horizontal, con el texto incluido.
+          Banner completo de la sección telas. Horizontal, con el texto incluido. Tamaño recomendado: 1600×600 px
+          (JPG o WebP, máx. 5 MB).
         </p>
         <input
           type="file"
@@ -605,7 +606,9 @@ export default function Tienda({ onSaved }) {
 
       <div className="form-card">
         <h2>Clientes</h2>
-        <p style={{ color: "var(--muted)", marginTop: 0 }}>Cada card de la sección Clientes: nombre, ciudad y foto.</p>
+        <p style={{ color: "var(--muted)", marginTop: 0 }}>Cada card de la sección Clientes: nombre, ciudad y foto. Foto vertical 3:4, tamaño recomendado: 600×800 px
+          (JPG o WebP, máx. 5 MB). Dejá a la persona o el motivo en el centro.
+        </p>
         {(form.clients || []).map((c, idx) => (
           <div key={c.id} className="row" style={{ marginBottom: 12, alignItems: "end" }}>
             <div>
@@ -671,7 +674,7 @@ export default function Tienda({ onSaved }) {
 
         <h2>Logos del carrusel</h2>
         <p style={{ color: "var(--muted)", marginTop: 0 }}>
-          Escudos de la franja verde, debajo de Clientes. PNG sin fondo, recomendado 320×320 px.
+          Escudos de la franja verde, debajo de Clientes. PNG sin fondo, tamaño recomendado: 320×320 px (máx. 5 MB).
         </p>
         <label>Agregar logo PNG</label>
         <input

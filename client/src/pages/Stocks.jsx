@@ -257,6 +257,9 @@ export default function Stocks({ onSaved }) {
         <label>Descripción</label>
         <textarea value={product.description} onChange={(e) => setProduct({ ...product, description: e.target.value })} />
         <label>Foto del artículo</label>
+        <p className="muted" style={{ margin: "0 0 6px" }}>
+          Tamaño recomendado: 1000×1150 px (proporción 1:1,15), JPG o WebP, máx. 5 MB. Dejá la prenda centrada.
+        </p>
         <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onChange={(e) => pickImage(e.target.files?.[0])} />
         {(preview || product.image_url) && <img className="thumb" src={preview || product.image_url} alt="Vista previa" />}
         <div className="actions">
