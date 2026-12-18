@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { api } from "../api.js";
 import fabricBanner from "../assets/fabric-banner.jpg";
+import ClientCarousel from "../components/ClientCarousel.jsx";
 import ClubLogoCarousel from "../components/ClubLogoCarousel.jsx";
 import HeroCarousel from "../components/HeroCarousel.jsx";
 import ProductCarousel from "../components/ProductCarousel.jsx";
@@ -171,19 +172,7 @@ export default function PublicSite({ theme, setTheme, settings, user }) {
 
       <section className="sf-section" id="clientes">
         <SectionTitle>Clientes</SectionTitle>
-        <div className="sf-clients">
-          {clients.map((c) => (
-            <article key={c.id || c.name} className="sf-client">
-              {c.image_url ? (
-                <img className="sf-client-photo" src={c.image_url} alt={c.name} />
-              ) : (
-                <div className="sf-client-photo" aria-hidden />
-              )}
-              <h3>{c.name}</h3>
-              <p>{c.place}</p>
-            </article>
-          ))}
-        </div>
+        <ClientCarousel clients={clients} />
       </section>
 
       <ClubLogoCarousel logos={s.club_logos} />
