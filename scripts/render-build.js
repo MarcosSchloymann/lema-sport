@@ -41,10 +41,13 @@ function migrateEnv() {
   return env;
 }
 
+// Prisma 6 exige --schema (o --url) en db execute. La URL sale de DATABASE_URL.
+const DB_EXECUTE = "npx prisma db execute --stdin --schema prisma/schema.prisma";
+
 function wakeDatabase(env) {
   console.log("\n> Despertando Postgres (Neon cold start)...");
   try {
-    execSync("npx prisma db execute --stdin", {
+    execSync(DB_EXECUTE, {
       cwd: serverDir,
       stdio: ["pipe", "inherit", "inherit"],
       shell: true,
@@ -56,16 +59,21 @@ function wakeDatabase(env) {
   }
 }
 
+/** Si falla, migrate deploy crea el esquema igual al aplicar las migraciones. */
 function ensureLemaSchema(env) {
   if (schemaName(env.DATABASE_URL) !== LEMA_SCHEMA) return;
   console.log(`\n> Creando el esquema ${LEMA_SCHEMA} si todavía no existe...`);
-  execSync("npx prisma db execute --stdin", {
-    cwd: serverDir,
-    stdio: ["pipe", "inherit", "inherit"],
-    shell: true,
-    env,
-    input: `CREATE SCHEMA IF NOT EXISTS ${LEMA_SCHEMA};\n`,
-  });
+  try {
+    execSync(DB_EXECUTE, {
+      cwd: serverDir,
+      stdio: ["pipe", "inherit", "inherit"],
+      shell: true,
+      env,
+      input: `CREATE SCHEMA IF NOT EXISTS ${LEMA_SCHEMA};\n`,
+    });
+  } catch {
+    console.warn("No se pudo crear el esquema antes de migrar; migrate deploy lo crea.");
+  }
 }
 
 function migrateDeploy() {
