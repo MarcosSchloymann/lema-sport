@@ -117,11 +117,7 @@ export default function PublicSite({ theme, setTheme, settings, user }) {
         <HeroCarousel settings={s} />
       </section>
 
-      <div className="sf-strip" id="indumentaria">
-        <p>{categories.map((c) => c.label).join(" · ") || "Indumentaria deportiva"}</p>
-      </div>
-
-      <div className="sf-cta-row">
+      <div className="sf-cta-row sf-cta-row-purple" id="indumentaria">
         {s.planilla_url ? (
           <a className="sf-cta" href={s.planilla_url} download>
             Descargar planilla
