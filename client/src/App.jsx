@@ -53,11 +53,11 @@ export default function App() {
       <Route path="/" element={<PublicSite theme={theme} setTheme={setTheme} settings={settings} user={user} />} />
       <Route path="/carrito" element={<Navigate to="/" replace />} />
       <Route path="/presupuesto/:token" element={<QuotePublic theme={theme} setTheme={setTheme} settings={settings} user={user} />} />
-      <Route path="/login" element={user ? <Navigate to="/app" replace /> : <Login onLogin={setUser} theme={theme} setTheme={setTheme} />} />
+      <Route path="/login" element={user ? <Navigate to="/app" replace /> : <Login onLogin={setUser} theme={theme} setTheme={setTheme} settings={settings} />} />
       <Route
         path="/app"
         element={privateEl(
-          <AppShell user={auth.user} onLogout={auth.logout} theme={theme} setTheme={setTheme} />
+          <AppShell user={auth.user} onLogout={auth.logout} theme={theme} setTheme={setTheme} settings={settings} />
         )}
       >
         <Route index element={<Dashboard />} />

@@ -1,15 +1,15 @@
 import { NavLink, Outlet } from "react-router-dom";
+import { BrandLogo } from "./ShopChrome.jsx";
 
-export default function AppShell({ user, onLogout, theme, setTheme }) {
+export default function AppShell({ user, onLogout, theme, setTheme, settings }) {
   return (
     <div className="app-layout">
       <aside className="sidenav">
-        <div className="brand" style={{ margin: "6px 8px 16px" }}>
-          <span className="mark">LS</span>
-          <div>
-            <div>Lema Sport</div>
-            <small style={{ color: "var(--muted)" }}>{user?.name}</small>
+        <div className="panel-brand">
+          <div className="panel-logo">
+            <BrandLogo logoUrl={settings?.logo_url} />
           </div>
+          <small className="panel-user">{user?.name}</small>
         </div>
         <NavLink to="/app" end>
           Dashboard

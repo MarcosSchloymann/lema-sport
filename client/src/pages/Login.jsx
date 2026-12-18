@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { login } from "../auth.js";
+import { BrandLogo } from "../components/ShopChrome.jsx";
 
-export default function Login({ onLogin, theme, setTheme }) {
+export default function Login({ onLogin, theme, setTheme, settings }) {
   const [email, setEmail] = useState("admin@lemasport.com");
   const [password, setPassword] = useState("admin123");
   const [error, setError] = useState("");
@@ -25,9 +26,8 @@ export default function Login({ onLogin, theme, setTheme }) {
   return (
     <div className="login-wrap">
       <form className="login-card" onSubmit={onSubmit}>
-        <div className="brand">
-          <span className="mark">LS</span>
-          <span>Lema Sport</span>
+        <div className="panel-logo panel-logo-login">
+          <BrandLogo logoUrl={settings?.logo_url} />
         </div>
         <h2>Ingreso al panel</h2>
         <p style={{ color: "var(--muted)" }}>Presupuestos, ventas, pedidos, stocks e insumos.</p>

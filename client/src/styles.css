@@ -1433,3 +1433,332 @@ body:has(.storefront) {
   .sf-somos { padding: 14px; }
   .sf-somos-body { padding: 18px 16px 22px; }
 }
+
+/* ——— Panel (/login y /app): misma identidad visual que la tienda ——— */
+.app-layout,
+.login-wrap {
+  --panel-radius: 0;
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Claro: igual que la tienda (blanco, violeta y lima) */
+[data-theme="light"] .app-layout,
+[data-theme="light"] .login-wrap {
+  --bg: #f3f3f3;
+  --bg-elev: #ffffff;
+  --bg-card: #ffffff;
+  --text: #111111;
+  --muted: #5a5a5a;
+  --line: #e2e2e2;
+  --accent: var(--lime);
+  --accent-ink: #0a0a0a;
+  --head-bg: var(--purple);
+  --head-ink: #ffffff;
+  --ok-ink: #3d7a00;
+  --err-ink: #c62828;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* Oscuro: la misma marca (violeta profundo y lima) */
+[data-theme="dark"] .app-layout,
+[data-theme="dark"] .login-wrap {
+  --bg: #12081c;
+  --bg-elev: #2a0644;
+  --bg-card: #1d1030;
+  --text: #f4f4f4;
+  --muted: #b8a8cc;
+  --line: #3b2658;
+  --accent: var(--lime);
+  --accent-ink: #0a0a0a;
+  --head-bg: var(--purple);
+  --head-ink: #ffffff;
+  --ok-ink: var(--lime);
+  --err-ink: #ff8a8a;
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+/* Logo y marca */
+.panel-brand {
+  margin: 0 0 14px;
+  display: grid;
+  gap: 8px;
+}
+.panel-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  min-height: 78px;
+  padding: 10px 14px;
+  border-bottom: 4px solid var(--lime);
+}
+.panel-logo .sf-logo-img {
+  height: 54px;
+  max-width: 100%;
+}
+.panel-logo-login {
+  margin: -28px -28px 20px;
+  border-bottom-width: 4px;
+}
+.panel-user {
+  color: var(--muted);
+  font-family: var(--font-mont);
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0 4px;
+}
+
+/* Barra lateral */
+.app-layout .sidenav {
+  background: var(--bg-elev);
+  border-right: 1px solid var(--line);
+  padding: 0 12px 18px;
+}
+.app-layout .sidenav .panel-brand {
+  margin: 0 -12px 14px;
+}
+.app-layout .sidenav .panel-user {
+  padding: 0 16px;
+}
+.app-layout .sidenav a {
+  font-family: var(--font-mont);
+  font-weight: 600;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 0;
+  color: var(--text);
+}
+.app-layout .sidenav a:hover {
+  background: transparent;
+  color: var(--purple);
+  box-shadow: inset 4px 0 0 var(--lime);
+}
+[data-theme="dark"] .app-layout .sidenav a:hover {
+  color: var(--lime);
+}
+.app-layout .sidenav a.active {
+  background: var(--lime);
+  color: #0a0a0a;
+  box-shadow: none;
+}
+
+/* Contenido */
+.app-layout .app-main {
+  padding: 28px clamp(16px, 3vw, 40px) 48px;
+}
+.app-main h1 {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0 0 8px;
+  font-family: var(--font-mont);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.app-main h1::after {
+  content: "";
+  flex: 1;
+  height: 4px;
+  background: var(--lime);
+}
+.app-main h2,
+.login-card h2 {
+  font-family: var(--font-mont);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.app-main .form-card h2 {
+  font-size: 0.95rem;
+  padding-left: 10px;
+  border-left: 4px solid var(--lime);
+}
+.app-main .stock-cat-head h2 {
+  font-family: var(--font-mont);
+  font-size: 1rem;
+}
+.app-layout label,
+.login-wrap label {
+  font-family: var(--font-mont);
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Tarjetas, tablas, indicadores */
+.app-layout .form-card,
+.app-layout .kpi,
+.app-layout .table-wrap,
+.app-layout .checklist,
+.login-card {
+  border-radius: 0;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+.app-layout .kpi {
+  border-top: 4px solid var(--lime);
+  font-family: var(--font-mont);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.app-layout .kpi b {
+  font-family: var(--font-mont);
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text);
+}
+.app-layout th {
+  background: var(--head-bg);
+  color: var(--head-ink);
+  font-family: var(--font-mont);
+  font-weight: 700;
+  font-size: 0.74rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  border-bottom: 0;
+}
+.app-layout tbody tr:hover td {
+  background: color-mix(in srgb, var(--lime) 12%, transparent);
+}
+.app-layout .check-item {
+  border-bottom-color: var(--line);
+}
+
+/* Campos */
+.app-layout input,
+.app-layout select,
+.app-layout textarea,
+.login-wrap input {
+  border-radius: 0;
+  background: var(--bg-card);
+  border: 1px solid color-mix(in srgb, var(--text) 22%, var(--line));
+  font-family: var(--font-body);
+}
+.app-layout input:focus-visible,
+.app-layout select:focus-visible,
+.app-layout textarea:focus-visible,
+.login-wrap input:focus-visible {
+  outline: 2px solid var(--purple);
+  outline-offset: 1px;
+  border-color: var(--purple);
+}
+[data-theme="dark"] .app-layout input:focus-visible,
+[data-theme="dark"] .app-layout select:focus-visible,
+[data-theme="dark"] .app-layout textarea:focus-visible,
+[data-theme="dark"] .login-wrap input:focus-visible {
+  outline-color: var(--lime);
+  border-color: var(--lime);
+}
+.app-layout input[type="file"] {
+  padding: 8px;
+}
+
+/* Botones: mismo estilo que los botones de la tienda */
+.app-layout .btn,
+.login-wrap .btn {
+  border-radius: 0;
+  background: var(--lime);
+  color: #0a0a0a;
+  font-family: var(--font-cond);
+  font-weight: 800;
+  font-size: 1.02rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+.app-layout .btn:hover,
+.login-wrap .btn:hover {
+  background: #c8ff3a;
+}
+.app-layout .btn.ghost,
+.login-wrap .btn.ghost {
+  background: transparent;
+  color: var(--text);
+  border: 2px solid var(--text);
+}
+.app-layout .btn.ghost:hover,
+.login-wrap .btn.ghost:hover {
+  background: var(--purple);
+  border-color: var(--purple);
+  color: #fff;
+}
+.app-layout .btn.danger {
+  background: #c62828;
+  color: #fff;
+}
+.app-layout .btn.danger:hover {
+  background: #a31f1f;
+}
+.app-layout .icon-btn {
+  border-radius: 0;
+  border: 2px solid var(--text);
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-cond);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.app-layout .icon-btn:hover {
+  background: var(--purple);
+  border-color: var(--purple);
+  color: #fff;
+}
+
+/* Miniaturas y vistas previas */
+.app-layout .thumb,
+.app-layout .thumb-sm {
+  border-radius: 0;
+}
+.app-layout .logo-preview {
+  background: #fff;
+  border-radius: 0;
+}
+.app-layout .club-logo-item {
+  border-radius: 0;
+}
+
+/* Mensajes */
+.app-layout .error,
+.login-wrap .error { color: var(--err-ink); }
+.app-layout .ok { color: var(--ok-ink); font-weight: 600; }
+
+.app-layout .muted { color: var(--muted); }
+
+@media (max-width: 860px) {
+  .app-layout .sidenav {
+    padding: 0 8px 8px;
+    align-items: center;
+  }
+  .app-layout .sidenav .panel-brand {
+    margin: 0;
+    flex: 0 0 auto;
+  }
+  .app-layout .sidenav .panel-logo {
+    min-height: 56px;
+    padding: 6px 12px;
+    border-bottom: 0;
+  }
+  .app-layout .sidenav .panel-logo .sf-logo-img { height: 40px; }
+  .app-layout .sidenav .panel-user { display: none; }
+  .app-layout .sidenav { scrollbar-width: none; }
+  .app-layout .sidenav::-webkit-scrollbar { display: none; }
+}
+

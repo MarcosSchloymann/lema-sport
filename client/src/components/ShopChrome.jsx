@@ -159,7 +159,7 @@ function UserIcon() {
   );
 }
 
-function BrandLogo({ logoUrl }) {
+export function BrandLogo({ logoUrl }) {
   if (logoUrl) {
     return <img className="sf-logo-img" src={logoUrl} alt="Lema Sports" />;
   }
