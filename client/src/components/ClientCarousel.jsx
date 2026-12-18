@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import useLoopingTrack from "./useLoopingTrack.js";
 
 function Arrow({ dir, onClick, disabled }) {
   return (
@@ -34,44 +35,11 @@ function ClientPhoto({ client }) {
 }
 
 export default function ClientCarousel({ clients }) {
-  const trackRef = useRef(null);
-  const [canPrev, setCanPrev] = useState(false);
-  const [canNext, setCanNext] = useState(false);
-
-  function updateEdges() {
-    const el = trackRef.current;
-    if (!el) return;
-    const max = el.scrollWidth - el.clientWidth;
-    setCanPrev(el.scrollLeft > 4);
-    setCanNext(el.scrollLeft < max - 4);
-  }
-
-  useEffect(() => {
-    const el = trackRef.current;
-    if (!el) return undefined;
-    updateEdges();
-    el.addEventListener("scroll", updateEdges, { passive: true });
-    const ro = new ResizeObserver(updateEdges);
-    ro.observe(el);
-    return () => {
-      el.removeEventListener("scroll", updateEdges);
-      ro.disconnect();
-    };
-  }, [clients.length]);
-
-  function scrollByPage(dir) {
-    const el = trackRef.current;
-    if (!el) return;
-    const amount = Math.max(el.clientWidth * 0.9, 220);
-    const max = el.scrollWidth - el.clientWidth;
-    const next = Math.max(0, Math.min(max, el.scrollLeft + dir * amount));
-    el.scrollTo({ left: next, behavior: "smooth" });
-    window.setTimeout(updateEdges, 400);
-  }
+  const { trackRef, canScroll, scrollByPage } = useLoopingTrack(clients.length, 0.9);
 
   return (
     <div className="sf-carousel sf-clients-carousel">
-      <Arrow dir="prev" disabled={!canPrev} onClick={() => scrollByPage(-1)} />
+      <Arrow dir="prev" disabled={!canScroll} onClick={() => scrollByPage(-1)} />
       <div className="sf-carousel-track" ref={trackRef} tabIndex={0} role="list">
         {clients.map((c) => (
           <article className="sf-carousel-item sf-client" key={c.id || c.name} role="listitem">
@@ -81,7 +49,7 @@ export default function ClientCarousel({ clients }) {
           </article>
         ))}
       </div>
-      <Arrow dir="next" disabled={!canNext} onClick={() => scrollByPage(1)} />
+      <Arrow dir="next" disabled={!canScroll} onClick={() => scrollByPage(1)} />
     </div>
   );
 }
