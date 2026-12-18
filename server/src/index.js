@@ -15,6 +15,7 @@ const { uploadsDir, MAX_IMAGE_BYTES } = require("./constants");
 const { isCloudinaryEnabled, storedFilename } = require("./media");
 const { detectImage, saveOptimizedImage, saveDownloadFile, removeUpload } = require("./images");
 const { MAX_HERO_SLIDES, parseHeroSlides } = require("./hero");
+const { catchAsyncRoutes, errorHandler } = require("./async-routes");
 
 const PORT = Number(process.env.PORT || 4000);
 const JWT_SECRET = process.env.JWT_SECRET || "lema-sport-dev-secret";
@@ -159,7 +160,7 @@ async function main() {
   }
 
   const store = await createStore();
-  const app = express();
+  const app = catchAsyncRoutes(express());
   if (process.env.NODE_ENV === "production") app.set("trust proxy", 1);
   app.use(cors());
   app.use(express.json({ limit: "8mb" }));
@@ -830,11 +831,17 @@ async function main() {
     console.log("Imágenes: disco local en server/uploads");
   }
 
+  app.use(errorHandler);
+
   const host = process.env.HOST || "0.0.0.0";
   app.listen(PORT, host, () => {
     console.log(`Lema Sport en http://${host}:${PORT}`);
   });
 }
+
+process.on("unhandledRejection", (err) => {
+  console.error("Promesa rechazada sin manejar:", err);
+});
 
 main().catch((err) => {
   console.error(err);
