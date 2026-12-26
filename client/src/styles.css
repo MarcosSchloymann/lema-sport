@@ -793,18 +793,14 @@ body:has(.storefront) {
   scroll-behavior: smooth;
   padding: 4px 2px 14px;
   -webkit-overflow-scrolling: touch;
-  scrollbar-width: thin;
-  scrollbar-color: var(--lime) transparent;
+  scrollbar-width: none;
 }
 .sf-carousel-track:focus-visible {
   outline: 2px solid var(--purple);
   outline-offset: 4px;
 }
 .sf-carousel-track::-webkit-scrollbar {
-  height: 6px;
-}
-.sf-carousel-track::-webkit-scrollbar-thumb {
-  background: var(--lime);
+  display: none;
 }
 .sf-carousel-item {
   flex: 0 0 clamp(160px, 22vw, 210px);
