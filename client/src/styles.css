@@ -1246,11 +1246,16 @@ body:has(.storefront) {
   }
   .sf-carousel-btn-prev { left: 4px; }
   .sf-carousel-btn-next { right: 4px; }
-  .sf-clients-carousel .sf-carousel-item.sf-client {
-    flex-basis: min(72vw, 260px);
+  .sf-carousel-track {
+    --sf-card: min(74vw, 280px);
+    padding-inline: max(12px, calc((100% - var(--sf-card)) / 2));
+    scroll-padding-inline: max(12px, calc((100% - var(--sf-card)) / 2));
   }
+  .sf-clients-carousel .sf-carousel-item.sf-client,
   .sf-carousel-item {
-    flex-basis: min(70vw, 200px);
+    flex: 0 0 var(--sf-card);
+    width: var(--sf-card);
+    scroll-snap-align: center;
   }
 }
 
