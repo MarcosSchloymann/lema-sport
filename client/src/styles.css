@@ -898,7 +898,7 @@ body:has(.storefront) {
   --tilt: 45deg;
   --nav-h: clamp(150px, 16vw, 210px);
   display: grid;
-  grid-template-columns: minmax(320px, 42%) 1fr;
+  grid-template-columns: minmax(320px, 35%) 1fr;
   height: var(--nav-h);
   background: var(--purple);
   overflow: hidden;
