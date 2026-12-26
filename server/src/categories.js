@@ -1,13 +1,19 @@
 const DEFAULT_CATEGORIES = [
-  { id: "disenos", label: "Diseños", limit: 0 },
+  { id: "camisetas", label: "Camisetas", limit: 0 },
+  { id: "shores", label: "Shores", limit: 0 },
+  { id: "pantalon", label: "Pantalón", limit: 0 },
+  { id: "banderas", label: "Banderas", limit: 0 },
   { id: "algodon", label: "Algodón", limit: 0 },
-  { id: "gorras", label: "Gorras", limit: 0 },
+  { id: "calzas", label: "Calzas", limit: 0 },
 ];
 
+const PREVIOUS_DEFAULT_IDS = ["disenos", "algodon", "gorras"];
+
 const LEGACY_MAP = {
-  principal: "disenos",
+  principal: "camisetas",
   alternativa: "algodon",
   adicional: "gorras",
+  disenos: "camisetas",
 };
 
 function slugify(label) {
@@ -47,6 +53,7 @@ function serializeCategories(list) {
 
 module.exports = {
   DEFAULT_CATEGORIES,
+  PREVIOUS_DEFAULT_IDS,
   LEGACY_MAP,
   slugify,
   parseCategories,

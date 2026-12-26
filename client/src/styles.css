@@ -946,9 +946,12 @@ body:has(.storefront) {
   background: transparent;
   position: relative;
   z-index: 1;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
+.sf-variety-links::-webkit-scrollbar { display: none; }
 .sf-variety-link {
-  flex: 0 0 clamp(150px, 14vw, 190px);
+  flex: 0 0 clamp(108px, 10vw, 148px);
   display: grid;
   place-items: center;
   margin-left: 0;

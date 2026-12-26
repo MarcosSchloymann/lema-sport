@@ -1,6 +1,6 @@
 const { newPublicToken } = require("./mp");
 const { prisma } = require("./db");
-const { DEFAULT_CATEGORIES, LEGACY_MAP, parseCategories, serializeCategories } = require("./categories");
+const { DEFAULT_CATEGORIES, PREVIOUS_DEFAULT_IDS, LEGACY_MAP, parseCategories, serializeCategories } = require("./categories");
 const { publicFileUrl, storedFilename } = require("./media");
 const {
   clampHeroInterval,
@@ -245,6 +245,16 @@ class PrismaStore {
         where: { k: "categories" },
         create: { k: "categories", v: serializeCategories(DEFAULT_CATEGORIES) },
         update: { v: serializeCategories(DEFAULT_CATEGORIES) },
+      });
+      return;
+    }
+    const current = parseCategories(row.v);
+    const ids = current.map((c) => c.id).sort().join(",");
+    const previous = [...PREVIOUS_DEFAULT_IDS].sort().join(",");
+    if (ids === previous) {
+      await prisma.setting.update({
+        where: { k: "categories" },
+        data: { v: serializeCategories(DEFAULT_CATEGORIES) },
       });
     }
   }

@@ -8,9 +8,12 @@ import ProductCarousel from "../components/ProductCarousel.jsx";
 import ShopChrome from "../components/ShopChrome.jsx";
 
 const FALLBACK_CATEGORIES = [
-  { id: "disenos", label: "Diseños", limit: 0 },
+  { id: "camisetas", label: "Camisetas", limit: 0 },
+  { id: "shores", label: "Shores", limit: 0 },
+  { id: "pantalon", label: "Pantalón", limit: 0 },
+  { id: "banderas", label: "Banderas", limit: 0 },
   { id: "algodon", label: "Algodón", limit: 0 },
-  { id: "gorras", label: "Gorras", limit: 0 },
+  { id: "calzas", label: "Calzas", limit: 0 },
 ];
 
 const FALLBACK_CLIENTS = [
@@ -74,7 +77,7 @@ export default function PublicSite({ theme, setTheme, settings, user }) {
   }, [openProduct]);
 
   useEffect(() => {
-    const catIds = categories.map((c) => c.id);
+    const catIds = [...categories.map((c) => c.id), "gorras"];
     const ids = ["somos", "indumentaria", "clientes", "contacto", ...catIds];
     const obs = new IntersectionObserver(
       (entries) => {
@@ -98,7 +101,14 @@ export default function PublicSite({ theme, setTheme, settings, user }) {
   }, [products.length, categories]);
 
   const by = (cat) => products.filter((p) => p.category === cat);
-  const fabricAfterIndex = Math.min(1, Math.max(0, categories.length - 1));
+  const sections = useMemo(() => {
+    const known = new Set(categories.map((c) => c.id));
+    if (!known.has("gorras") && products.some((p) => p.category === "gorras")) {
+      return [...categories, { id: "gorras", label: "Gorras", limit: 0 }];
+    }
+    return categories;
+  }, [categories, products]);
+  const fabricAfterIndex = Math.min(1, Math.max(0, sections.length - 1));
   const hasHeroBanner =
     (Array.isArray(s.hero_slides) && s.hero_slides.some((slide) => slide?.desktop || slide?.mobile)) || Boolean(s.hero_url);
 
@@ -129,11 +139,10 @@ export default function PublicSite({ theme, setTheme, settings, user }) {
         )}
       </div>
 
-      {categories.map((sec, i) => (
+      <CategoryNav categories={categories} />
+
+      {sections.map((sec, i) => (
         <div key={sec.id}>
-          {i === fabricAfterIndex && (
-            <CategoryNav categories={categories} />
-          )}
           <section className="sf-section" id={sec.id}>
             <SectionTitle>{sec.label}</SectionTitle>
             <ProductCarousel

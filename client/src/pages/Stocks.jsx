@@ -5,7 +5,7 @@ const emptyProduct = {
   name: "",
   description: "",
   price: "",
-  category: "disenos",
+  category: "camisetas",
   stock: "",
   sort_order: "0",
   image_hint: "jersey",
@@ -13,9 +13,12 @@ const emptyProduct = {
 };
 
 const FALLBACK_CATEGORIES = [
-  { id: "disenos", label: "Diseños", limit: 0 },
+  { id: "camisetas", label: "Camisetas", limit: 0 },
+  { id: "shores", label: "Shores", limit: 0 },
+  { id: "pantalon", label: "Pantalón", limit: 0 },
+  { id: "banderas", label: "Banderas", limit: 0 },
   { id: "algodon", label: "Algodón", limit: 0 },
-  { id: "gorras", label: "Gorras", limit: 0 },
+  { id: "calzas", label: "Calzas", limit: 0 },
 ];
 
 export default function Stocks({ onSaved }) {
@@ -68,7 +71,7 @@ export default function Stocks({ onSaved }) {
   function resetProduct(categoryId) {
     setProduct({
       ...emptyProduct,
-      category: categoryId || categories[0]?.id || "disenos",
+      category: categoryId || categories[0]?.id || "camisetas",
     });
     setImageFile(null);
     setPreview("");
@@ -90,7 +93,7 @@ export default function Stocks({ onSaved }) {
     fd.append("price", String(Number(product.price) || 0));
     fd.append("stock", String(Number(product.stock) || 0));
     fd.append("sort_order", String(Number(product.sort_order) || 0));
-    fd.append("category", product.category || categories[0]?.id || "disenos");
+    fd.append("category", product.category || categories[0]?.id || "camisetas");
     fd.append("active", String(product.active ?? 1));
     fd.append("image_hint", product.image_hint || "");
     if (imageFile) fd.append("image", imageFile);
@@ -109,7 +112,7 @@ export default function Stocks({ onSaved }) {
     fd.append("price", String(Number(p.price) || 0));
     fd.append("stock", String(Number(extra.stock ?? p.stock) || 0));
     fd.append("sort_order", String(Number(extra.sort_order ?? p.sort_order) || 0));
-    fd.append("category", p.category || "disenos");
+    fd.append("category", p.category || "camisetas");
     fd.append("active", String(extra.active ?? p.active ?? 1));
     fd.append("image_hint", p.image_hint || "");
     return fd;
