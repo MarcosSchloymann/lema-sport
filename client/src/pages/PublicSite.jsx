@@ -149,20 +149,20 @@ export default function PublicSite({ theme, setTheme, settings, user }) {
               emptyText="Todavía no hay artículos en esta sección. Cargalos desde Stocks."
               onOpen={setOpenProduct}
             />
-            {i === fabricAfterIndex && (
-              <div className="sf-cta-row">
-                {s.talles_url ? (
-                  <a className="sf-cta" href={s.talles_url} download>
-                    Descargar tabla de talles
-                  </a>
-                ) : (
-                  <a className="sf-cta" href={`#${categories[categories.length - 1]?.id || "clientes"}`}>
-                    Descargar tabla de talles
-                  </a>
-                )}
-              </div>
-            )}
           </section>
+          {i === fabricAfterIndex && (
+            <div className="sf-cta-row sf-cta-row-purple">
+              {s.talles_url ? (
+                <a className="sf-cta" href={s.talles_url} download>
+                  Descargar tabla de talles
+                </a>
+              ) : (
+                <a className="sf-cta" href={`#${categories[categories.length - 1]?.id || "clientes"}`}>
+                  Descargar tabla de talles
+                </a>
+              )}
+            </div>
+          )}
         </div>
       ))}
 
