@@ -900,6 +900,7 @@ body:has(.storefront) {
   display: grid;
   grid-template-columns: minmax(320px, 35%) 1fr;
   height: var(--nav-h);
+  margin-top: 22px;
   background: var(--purple);
   overflow: hidden;
 }
