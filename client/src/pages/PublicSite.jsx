@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { api } from "../api.js";
-import fabricBanner from "../assets/fabric-banner.jpg";
+import CategoryNav from "../components/CategoryNav.jsx";
 import ClientCarousel from "../components/ClientCarousel.jsx";
 import ClubLogoCarousel from "../components/ClubLogoCarousel.jsx";
 import HeroCarousel from "../components/HeroCarousel.jsx";
@@ -132,15 +132,7 @@ export default function PublicSite({ theme, setTheme, settings, user }) {
       {categories.map((sec, i) => (
         <div key={sec.id}>
           {i === fabricAfterIndex && (
-            <section className="sf-fabric has-photo" aria-label="Trabajamos con variedad de telas">
-              <img
-                src={s.fabric_url || fabricBanner}
-                alt="Trabajamos con variedad de telas"
-                onError={(e) => {
-                  if (e.currentTarget.src !== fabricBanner) e.currentTarget.src = fabricBanner;
-                }}
-              />
-            </section>
+            <CategoryNav categories={categories} />
           )}
           <section className="sf-section" id={sec.id}>
             <SectionTitle>{sec.label}</SectionTitle>

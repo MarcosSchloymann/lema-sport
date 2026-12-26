@@ -888,6 +888,115 @@ body:has(.storefront) {
   height: auto;
   display: block;
 }
+
+/*
+  Nav de categorías. --tilt es la inclinación respecto de la vertical.
+  Las franjas, el corte violeta y el texto usan el mismo ángulo:
+  el texto se rota (90deg - tilt) para quedar paralelo al borde de la franja.
+*/
+.sf-variety {
+  --tilt: 45deg;
+  --nav-h: clamp(150px, 16vw, 210px);
+  display: grid;
+  grid-template-columns: minmax(320px, 42%) 1fr;
+  height: var(--nav-h);
+  background: var(--purple);
+  overflow: hidden;
+}
+.sf-variety-copy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 18px calc(var(--nav-h) * tan(var(--tilt)) + 18px) 18px 5%;
+  background: var(--purple);
+  color: #fff;
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--nav-h) * tan(var(--tilt))) 100%, 0 100%);
+}
+.sf-variety-copy p {
+  margin: 0;
+  font-family: var(--font-mont);
+  font-style: italic;
+  font-weight: 800;
+  font-size: clamp(1.25rem, 2.2vw, 1.9rem);
+  line-height: 1.12;
+  text-transform: uppercase;
+}
+.sf-variety-copy p span { color: var(--lime); }
+.sf-variety-hint {
+  align-self: flex-end;
+  margin-top: 8px;
+  font-family: var(--font-mont);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+.sf-variety-hint b {
+  color: var(--lime);
+  font-size: 1.25rem;
+  line-height: 0;
+  vertical-align: -2px;
+}
+.sf-variety-links {
+  display: flex;
+  align-items: stretch;
+  padding-left: 0;
+  margin-left: calc(var(--nav-h) * tan(var(--tilt)) * -1 + 88px);
+  background: transparent;
+  position: relative;
+  z-index: 1;
+}
+.sf-variety-link {
+  flex: 0 0 clamp(150px, 14vw, 190px);
+  display: grid;
+  place-items: center;
+  margin-left: 0;
+  background: #fff;
+  color: #111;
+  text-decoration: none;
+  transform: skewX(calc(-1 * var(--tilt)));
+  border-left: 5px solid var(--lime);
+}
+.sf-variety-link + .sf-variety-link { margin-left: 0; }
+.sf-variety-link:hover,
+.sf-variety-link:focus-visible {
+  background: var(--lime);
+  outline: none;
+}
+.sf-variety-link span {
+  display: block;
+  /* Misma inclinación que la franja: el borde va a --tilt de la vertical. */
+  transform: skewX(var(--tilt)) rotate(calc(var(--tilt) - 90deg));
+  font-family: var(--font-mont);
+  font-weight: 800;
+  font-size: clamp(0.78rem, 1.05vw, 0.98rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+@media (max-width: 820px) {
+  .sf-variety {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+  .sf-variety-copy {
+    clip-path: none;
+    padding: 16px 5% 12px;
+  }
+  .sf-variety {
+    grid-template-columns: 1fr;
+  }
+  .sf-variety-hint { align-self: flex-start; }
+  .sf-variety-links {
+    height: 130px;
+    margin-left: 0;
+    padding-left: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .sf-variety-links::-webkit-scrollbar { display: none; }
+}
 .sf-fabric-inner p {
   margin: 0;
   display: flex;
