@@ -951,7 +951,7 @@ body:has(.storefront) {
 }
 .sf-variety-links::-webkit-scrollbar { display: none; }
 .sf-variety-link {
-  flex: 0 0 clamp(108px, 10vw, 148px);
+  flex: 0 0 clamp(86px, 8vw, 118px);
   display: grid;
   place-items: center;
   margin-left: 0;
@@ -973,7 +973,7 @@ body:has(.storefront) {
   transform: skewX(var(--tilt)) rotate(calc(var(--tilt) - 90deg));
   font-family: var(--font-mont);
   font-weight: 800;
-  font-size: clamp(0.78rem, 1.05vw, 0.98rem);
+  font-size: clamp(0.94rem, 1.26vw, 1.18rem);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   white-space: nowrap;
