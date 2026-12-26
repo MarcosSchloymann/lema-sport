@@ -941,12 +941,14 @@ body:has(.storefront) {
 .sf-variety-links {
   display: flex;
   align-items: stretch;
+  justify-content: flex-end;
   padding-left: 0;
   margin-left: calc(var(--nav-h) * tan(var(--tilt)) * -1 + 88px);
+  margin-right: 0;
   background: transparent;
   position: relative;
   z-index: 1;
-  overflow-x: auto;
+  overflow-x: hidden;
   scrollbar-width: none;
 }
 .sf-variety-links::-webkit-scrollbar { display: none; }
@@ -994,7 +996,9 @@ body:has(.storefront) {
   .sf-variety-links {
     height: 130px;
     margin-left: 0;
+    margin-right: 0;
     padding-left: 0;
+    justify-content: flex-start;
     overflow-x: auto;
     scrollbar-width: none;
   }
