@@ -516,7 +516,7 @@ body:has(.storefront) {
   align-items: center;
   justify-content: flex-end;
   min-height: 34px;
-  padding: 0 22px;
+  padding: 0 5%;
   background: var(--purple);
 }
 .storefront .sf-utility-ig,
@@ -538,7 +538,7 @@ body:has(.storefront) {
   display: flex;
   align-items: center;
   gap: 18px;
-  padding: 0 22px;
+  padding: 0 5%;
   background: #fff;
   border-bottom: 1px solid #ececec;
 }
