@@ -1,4 +1,4 @@
-export default function CategoryNav({ categories }) {
+export default function CategoryNav({ categories, sectionFor, onNavigate }) {
   if (!categories.length) return null;
 
   return (
@@ -14,11 +14,22 @@ export default function CategoryNav({ categories }) {
         </span>
       </div>
       <div className="sf-variety-links">
-        {categories.map((c) => (
-          <a key={c.id} className="sf-variety-link" href={`#${c.id}`}>
-            <span>{c.label}</span>
-          </a>
-        ))}
+        {categories.map((c) => {
+          const target = sectionFor(c.id);
+          return (
+            <a
+              key={c.id}
+              className="sf-variety-link"
+              href={`#${target}`}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate(c.id);
+              }}
+            >
+              <span>{c.label}</span>
+            </a>
+          );
+        })}
       </div>
     </nav>
   );

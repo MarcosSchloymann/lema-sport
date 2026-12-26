@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { api } from "../api.js";
 import CategoryNav from "../components/CategoryNav.jsx";
 import ClientCarousel from "../components/ClientCarousel.jsx";
@@ -15,6 +16,16 @@ const FALLBACK_CATEGORIES = [
   { id: "algodon", label: "Algodón", limit: 0 },
   { id: "calzas", label: "Calzas", limit: 0 },
 ];
+
+const STORE_SECTIONS = [
+  { id: "camisetas", label: "Camisetas" },
+  { id: "algodon", label: "Algodón" },
+  { id: "gorras", label: "Gorras" },
+];
+
+function sectionForNav(id) {
+  return id === "algodon" ? "algodon" : "camisetas";
+}
 
 const FALLBACK_CLIENTS = [
   { id: "c1", name: "Brujas Voley", place: "Posadas, Misiones", image_url: "" },
@@ -51,6 +62,7 @@ export default function PublicSite({ theme, setTheme, settings, user }) {
   const [products, setProducts] = useState([]);
   const [active, setActive] = useState("somos");
   const [openProduct, setOpenProduct] = useState(null);
+  const navigate = useNavigate();
   const s = settings || {};
 
   const categories = useMemo(() => {
@@ -77,7 +89,7 @@ export default function PublicSite({ theme, setTheme, settings, user }) {
   }, [openProduct]);
 
   useEffect(() => {
-    const catIds = [...categories.map((c) => c.id), "gorras"];
+    const catIds = STORE_SECTIONS.map((c) => c.id);
     const ids = ["somos", "indumentaria", "clientes", "contacto", ...catIds];
     const obs = new IntersectionObserver(
       (entries) => {
@@ -98,17 +110,18 @@ export default function PublicSite({ theme, setTheme, settings, user }) {
       if (el) obs.observe(el);
     });
     return () => obs.disconnect();
-  }, [products.length, categories]);
+  }, [products.length]);
 
-  const by = (cat) => products.filter((p) => p.category === cat);
-  const sections = useMemo(() => {
-    const known = new Set(categories.map((c) => c.id));
-    if (!known.has("gorras") && products.some((p) => p.category === "gorras")) {
-      return [...categories, { id: "gorras", label: "Gorras", limit: 0 }];
-    }
-    return categories;
-  }, [categories, products]);
-  const fabricAfterIndex = Math.min(1, Math.max(0, sections.length - 1));
+  const by = (cat) => products.filter((p) => {
+    if (cat === "camisetas") return p.category !== "algodon" && p.category !== "gorras";
+    return p.category === cat;
+  });
+
+  function goToSection(navId) {
+    const id = sectionForNav(navId);
+    navigate({ hash: `#${id}` });
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
   const hasHeroBanner =
     (Array.isArray(s.hero_slides) && s.hero_slides.some((slide) => slide?.desktop || slide?.mobile)) || Boolean(s.hero_url);
 
@@ -139,9 +152,7 @@ export default function PublicSite({ theme, setTheme, settings, user }) {
         )}
       </div>
 
-      <CategoryNav categories={categories} />
-
-      {sections.map((sec, i) => (
+      {STORE_SECTIONS.map((sec) => (
         <div key={sec.id}>
           <section className="sf-section" id={sec.id}>
             <SectionTitle>{sec.label}</SectionTitle>
@@ -151,18 +162,21 @@ export default function PublicSite({ theme, setTheme, settings, user }) {
               onOpen={setOpenProduct}
             />
           </section>
-          {i === fabricAfterIndex && (
-            <div className="sf-cta-row sf-cta-row-purple">
-              {s.talles_url ? (
-                <a className="sf-cta" href={s.talles_url} download>
-                  Descargar tabla de talles
-                </a>
-              ) : (
-                <a className="sf-cta" href={`#${categories[categories.length - 1]?.id || "clientes"}`}>
-                  Descargar tabla de talles
-                </a>
-              )}
-            </div>
+          {sec.id === "algodon" && (
+            <>
+              <div className="sf-cta-row sf-cta-row-purple">
+                {s.talles_url ? (
+                  <a className="sf-cta" href={s.talles_url} download>
+                    Descargar tabla de talles
+                  </a>
+                ) : (
+                  <a className="sf-cta" href="#gorras">
+                    Descargar tabla de talles
+                  </a>
+                )}
+              </div>
+              <CategoryNav categories={categories} sectionFor={sectionForNav} onNavigate={goToSection} />
+            </>
           )}
         </div>
       ))}
